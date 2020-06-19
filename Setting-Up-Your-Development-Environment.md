@@ -16,4 +16,4 @@ We use and recommend Docker for development for the Amazon Pay extension.
 
 ### Troubleshooting
 - `ERROR: for woocommerce_amazon_pay_wordpress  Cannot start service wordpress: driver failed programming external connectivity on endpoint woocommerce_amazon_pay_wordpress (...): Bind for 0.0.0.0:8082 failed: port is already allocated
- - Another container may be running on port 8082 already. Use `docker ps` to list all running containers and then use `docker-compose down` in the root of that project to stop it before attempting to start this container again.
+    - Another container may be running on port 8082 already. Use `docker ps` to list all running containers and then use `docker-compose down` in the root of that project to stop it before attempting to start this container again.
