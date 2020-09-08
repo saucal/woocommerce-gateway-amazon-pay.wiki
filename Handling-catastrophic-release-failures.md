@@ -1,4 +1,4 @@
-We try our best to put out a stable product, but the unfortunate happens from time to time and we release the plugin and users find things that didn't catch during testing.
+We try our best to put out a stable product, but the unfortunate happens some times and we release the plugin and our users find things that we missed during testing.
 
 In some specific cases, we've seen catastrophic bugs that totally destroy a client's site or simply stops them from being able to accept payments. In these cases, we should take very specific action to ensure that the damage is limited.
 
