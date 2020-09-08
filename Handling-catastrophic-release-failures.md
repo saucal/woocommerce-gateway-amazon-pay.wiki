@@ -7,6 +7,6 @@ Step 1 - Rollback the stable tag on WordPress.
 - Commit this to SVN with an appropriate message.
 
 Step 2 - Inform HE's
-- Make sure to inform HE's of the issue and send them these steps to help customers rollback.
--- Got to https://wordpress.org/plugins/woocommerce-gateway-amazon-payments-advanced/advanced/
--- Scroll down to the bottom, select the previous working version from the dropdown list and then click download.
+- Make sure to inform HE's of the issue and send them these steps to help customers rollback:
+- Got to https://wordpress.org/plugins/woocommerce-gateway-amazon-payments-advanced/advanced/
+- Scroll down to the bottom, select the previous working version from the dropdown list and then click download.
