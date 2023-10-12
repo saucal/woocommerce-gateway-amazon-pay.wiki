@@ -1,4 +1,4 @@
-The plugin provides 3 filters in order to help you make the multicurrency plugin you want compatible with Amazon Pay.
+The plugin provides 3 filters in order to help you make the multi-currency plugin you want compatible with Amazon Pay.
 
 
 ## 1. Filter `woocommerce_amazon_pa_ml_compat_plugins`.
@@ -7,7 +7,7 @@ In this filter, you are provided with an argument which is an array containing t
 
 It's a `key => value` array, where the `value` is the compatible plugin's name which will appear under the Amazon Pay plugin's settings when detected.
 
-While the `key` is used to detect whether the multicurrency plugin is active. The `key` can work as a hint with the following prefixes:
+While the `key` is used to detect whether the multi-currency plugin is active. The `key` can work as a hint with the following prefixes:
 
 a. `global_{GLOBAL_NAME}` - The plugin would look inside the `$GLOBALS` to check if an offset `{GLOBAL_NAME}` is set.
 
@@ -18,9 +18,9 @@ c. You can implement your own logic using the 2nd filter.
 ## 2. Filter `woocommerce_amazon_pa_matched_compat_plugin_{DEFINITION_NAME}`
 _Where `{DEFINITION_NAME}` is the key you have added using the 1st filter._
 
-This filter is only required if 1a or 1b can't work for you. The filter provides you with one argument which is bool and tells you whether or not the plugin has already determined that the compatible multicurrency plugin is already present and available. If true already, nothing more you need to do.
+This filter is only required if 1a or 1b can't work for you. The filter provides you with one argument which is bool and tells you whether or not the plugin has already determined that the compatible multi-currency plugin is already present and available. If true already, nothing more you need to do.
 
-Otherwise, this is where you should apply your own logic to determine if the multicurrency plugin you are making compatible exists and is available to be used. If it is, you should return true.
+Otherwise, this is where you should apply your own logic to determine if the multi-currency plugin you are making compatible exists and is available to be used. If it is, you should return true.
 
 ## 3. Filter `woocommerce_amazon_pa_compat_plugin_instance_{DEFINITION_NAME}`
 _Where `{DEFINITION_NAME}` is the key you have added using the 1st filter._
@@ -36,12 +36,12 @@ This is where you require your compatibility class which should be extending the
 
 
 # Extending the `WC_Amazon_Payments_Advanced_Multi_Currency_Abstract` class
-A full example is provided below of how we would add compatibility external to the WooCommerce Amazon pay plugin with the plugin [FOX – Currency Switcher Professional for WooCommerce](https://wordpress.org/plugins/woocommerce-currency-switcher/).
+A full example is provided below of how we would add compatibility external to the WooCommerce Amazon Pay plugin with the plugin [FOX – Currency Switcher Professional for WooCommerce](https://wordpress.org/plugins/woocommerce-currency-switcher/).
 
 
 Methods provided by the Abstract:
 * `__construct()` - **Not required** to extend, if you do please also consider the actions that are taking place in the Abstract's constructor and whether you should call `parent::__construct()`
-* `maybe_disable_due_to_unsupported_currency()` - **Not required** to extend. Retrieves the active currency through the compatible multi-currency instance and conditionally disables Amazon pay if the active currency is not supported.
+* `maybe_disable_due_to_unsupported_currency()` - **Not required** to extend. Retrieves the active currency through the compatible multi-currency instance and conditionally disables Amazon Pay if the active currency is not supported.
 * `get_selected_currency()` - **Deprecated**, please do not use. Use `get_active_currency()` instead.
 * `get_active_currency` - **Required** to extend, will become abstract in the near future. This is where you should return the active currency integrating with the plugin you are adding compatibility with.
 * `is_front_end_compatible()` - **Not Required** to extend, suggested though. This tells the Amazon Pay plugin whether the currency changes take place only on the front end or not. When true, you usually don't need to develop an integration at all other than helping users understand that their multi-currency plugin will be functional with Amazon Pay.
@@ -52,7 +52,7 @@ Methods provided by the Abstract:
 * `set_presentment_currency()` - **Not required** to extend. Adds the presentmentCurrency offset equal to the active currency in Amazon Pay's button payload.
 * `bypass_currency_session()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Stores that the currency needs to be bypassed in pending orders.
 * `get_original_checkout_currency()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Returns the original currency stored in session.
-* `reload_wallet_widget()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Whether the Amazon wallet needs to be reloaded on the front end.
+* `reload_wallet_widget()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Whether the Amazon Pay wallet needs to be reloaded on the front end.
 * `ajax_get_currency()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Returns active currency through the multi-currency plugin instance via Ajax.
 * `is_order_reference_checkout_suspended()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Checks if the order reference for an order awaiting payment is suspended.
 
@@ -65,7 +65,7 @@ For the purposes of the example we will create a 2 files plugin. The plugin's sl
 <?php
 /*
  * Plugin Name: Amazon Pay WOOCS Compatibility
- * Description: Adds multicurrency support for Amazon Pay and WOOCS
+ * Description: Adds multi-currency support for Amazon Pay and WOOCS
  * Version: 1.0.0
  * Author: Sau/Cal
  * Author URI: https://saucal.com/
@@ -86,7 +86,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Declare the multicurrency plugin we are adding compatibility with.
+ * Declare the multi-currency plugin we are adding compatibility with.
  *
  * The WooCommerce Amazon Pay plugin expects the key to be in the format of `global_{GLOBAL_VARIABLE_NAME}` or
  * `class_{CLASS_NAME}`. It would respectively check if ( isset( $GLOBAL[ {GLOBAL_VARIABLE_NAME} ] ) ) or
@@ -131,7 +131,7 @@ add_filter(
 		}
 
 		// If the plugin hasn't already determined the instance exists, we need to check for it ourselves.
-		// We would (probably) need to perform a check to determine if the multicurrency plugin we are adding compatibility with
+		// We would (probably) need to perform a check to determine if the multi-currency plugin we are adding compatibility with
 		// is available.
 		// It could be:
 		// 1) A class existing check
