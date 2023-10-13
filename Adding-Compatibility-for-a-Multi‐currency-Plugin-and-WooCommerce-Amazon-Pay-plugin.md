@@ -1,6 +1,7 @@
+## Filters
+
 The plugin provides 3 filters in order to help you make the multi-currency plugin you want compatible with Amazon Pay.
 
-## Filters
 **1. Filter `woocommerce_amazon_pa_ml_compat_plugins`.**
 
 In this filter, you are provided with an argument which is an array containing the already compatible multi-currency plugins.
