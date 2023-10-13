@@ -1,7 +1,7 @@
 The plugin provides 3 filters in order to help you make the multi-currency plugin you want compatible with Amazon Pay.
 
-
-## 1. Filter `woocommerce_amazon_pa_ml_compat_plugins`.
+## Filters
+**1. Filter `woocommerce_amazon_pa_ml_compat_plugins`.**
 
 In this filter, you are provided with an argument which is an array containing the already compatible multi-currency plugins.
 
@@ -15,14 +15,14 @@ b. `class_{CLASS_NAME}` - The plugin would check if the class `{CLASS_NAME}` exi
 
 c. You can implement your own logic using the 2nd filter.
 
-## 2. Filter `woocommerce_amazon_pa_matched_compat_plugin_{DEFINITION_NAME}`
+**2. Filter `woocommerce_amazon_pa_matched_compat_plugin_{DEFINITION_NAME}`**
 _Where `{DEFINITION_NAME}` is the key you have added using the 1st filter._
 
 This filter is only required if 1a or 1b can't work for you. The filter provides you with one argument which is bool and tells you whether or not the plugin has already determined that the compatible multi-currency plugin is already present and available. If true already, nothing more you need to do.
 
 Otherwise, this is where you should apply your own logic to determine if the multi-currency plugin you are making compatible exists and is available to be used. If it is, you should return true.
 
-## 3. Filter `woocommerce_amazon_pa_compat_plugin_instance_{DEFINITION_NAME}`
+**3. Filter `woocommerce_amazon_pa_compat_plugin_instance_{DEFINITION_NAME}`**
 _Where `{DEFINITION_NAME}` is the key you have added using the 1st filter._
 
 This filter is provided with 2 arguments:
@@ -35,11 +35,11 @@ When adding a new compatibility you should always receive `null` as the `$found_
 This is where you require your compatibility class which should be extending the class `WC_Amazon_Payments_Advanced_Multi_Currency_Abstract` and you return either a new instance of your class or the full class name as a string based on the `$init` parameter. (if true instance otherwise string).
 
 
-# Extending the `WC_Amazon_Payments_Advanced_Multi_Currency_Abstract` class
-A full example is provided below of how we would add compatibility external to the WooCommerce Amazon Pay plugin with the plugin [FOX – Currency Switcher Professional for WooCommerce](https://wordpress.org/plugins/woocommerce-currency-switcher/).
+## Extending the Abstract
+A full example is provided below of how we would add compatibility external to the WooCommerce Amazon Pay plugin with the plugin [FOX – Currency Switcher Professional for WooCommerce](https://wordpress.org/plugins/woocommerce-currency-switcher/) by extending the `WC_Amazon_Payments_Advanced_Multi_Currency_Abstract` class.
 
 
-Methods provided by the Abstract:
+### Methods provided by the Abstract
 * `__construct()` - **Not required** to extend, if you do please also consider the actions that are taking place in the Abstract's constructor and whether you should call `parent::__construct()`
 * `maybe_disable_due_to_unsupported_currency()` - **Not required** to extend. Retrieves the active currency through the compatible multi-currency instance and conditionally disables Amazon Pay if the active currency is not supported.
 * `get_selected_currency()` - **Deprecated**, please do not use. Use `get_active_currency()` instead.
@@ -56,10 +56,10 @@ Methods provided by the Abstract:
 * `ajax_get_currency()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Returns active currency through the multi-currency plugin instance via Ajax.
 * `is_order_reference_checkout_suspended()` - **Not required** to extend. Amazon Pay Checkout version 1 relevant. Checks if the order reference for an order awaiting payment is suspended.
 
-## Full Example
+### Full Example
 For the purposes of the example we will create a 2 files plugin. The plugin's slug would be `amazon-payments-advanced-woocs-compatibility` and of course we would place our plugin in the `wp-content/plugins/` directory.
 
-## Contents of file `amazon-payments-advanced-woocs-compatibility/amazon-payments-advanced-woocs-compatibilty.php`
+**Contents of file `amazon-payments-advanced-woocs-compatibility/amazon-payments-advanced-woocs-compatibilty.php`**
 
 ```php
 <?php
@@ -179,7 +179,7 @@ add_filter(
 
 ```
 
-## Contents of file `amazon-payments-advanced-woocs-compatibility/includes/class-wc-amazon-payments-advanced-multi-currency-woocs.php`
+**Contents of file `amazon-payments-advanced-woocs-compatibility/includes/class-wc-amazon-payments-advanced-multi-currency-woocs.php`**
 
 ```php
 <?php
