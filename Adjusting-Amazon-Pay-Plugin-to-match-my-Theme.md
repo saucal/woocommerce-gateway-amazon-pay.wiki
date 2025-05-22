@@ -2,6 +2,9 @@
 
 When incorporating the Amazon Pay plugin into your plugin, theme, or WooCommerce store, it is crucial to ensure seamless visual integration. To assist third-party developers in achieving this integration, it is essential to familiarize them with the specific CSS classes and IDs used in the plugin's output. By understanding and strategically utilizing these CSS classes and IDs, developers can create plugins and themes that seamlessly align with your plugin's functionality. This, in turn, offers a cohesive and polished shopping experience to end-users.
 
+> **Note:** This CSS guide applies to both **Classic Checkout (Shortcode)** and **Checkout Blocks**. Checkout Blocks share similar structural concepts but use different wrapper classes as shown below.
+
+
 1. ID `#amazon_customer_details`: This ID corresponds to the container for Amazon Pay customer details on the 2nd step of the checkout after the customer logs in on Amazon and is redirected back to the site to complete the order.
    - Similar structure to WooCommerce’s section `#customer_details`, with an inner element (`col2-set`).
    - Contains 3 inner widgets: `#shipping_address_widget`, `#payment_method_widget` and `#billing_address_widget`.
@@ -32,10 +35,13 @@ When incorporating the Amazon Pay plugin into your plugin, theme, or WooCommerce
    - When customers are not logged in to their Amazon account the plugin will display a message asking if the user has an Amazon account (class `.wc-amazon-payments-advanced-info`) and a payment button (ID `#pay_with_amazon`).
    - When customers are logged in to their Amazon account the message will display a message noticing the customer that is logged into the Amazon account (class `.woocommerce-info`) and a Log out button (ID `#amazon-logout`).
 
+> **Checkout Blocks wrappers:** The main express payment container is `.wc-block-components-express-payment` and the payment method container is `fieldset#wc-block-checkout__payment-method` with input `#radio-control-wc-payment-method-options-amazon_payments_advanced`.
 
 ## Modifying the plugin’s behavior
 
 In addition to styling the content displayed by the plugin, third-party plugins/themes can remove, modify, or change the location where this content is displayed.
+
+### Classic checkout hooks
 
 1. **Payment button on the single product page**: the plugin uses the following hook to render the payment button on the single product page
 ```php
@@ -85,4 +91,21 @@ add_action( 'woocommerce_widget_shopping_cart_buttons', array( $this, 'maybe_sep
 ```php
 add_action( 'woocommerce_before_checkout_form', array( $this, 'checkout_message' ), 5 );
 add_action( 'before_woocommerce_pay', array( $this, 'checkout_message' ), 5 );
+```
+### Checkout Blocks behavior (JavaScript filter)
+
+In Checkout Blocks the buttons are rendered through JavaScript filters instead of PHP hooks.
+
+Remove the Express button with:
+
+```javascript
+wp.hooks.addFilter(
+    'woocommerce_blocks_checkout_express_payment_methods',
+    'your-namespace',
+    (methods) => {
+        return methods.filter(
+            (method) => method.name !== 'amazon_payments_advanced_express'
+        );
+    }
+);
 ```
